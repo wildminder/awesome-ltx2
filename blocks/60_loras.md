@@ -195,6 +195,7 @@ Combined table of enhancer, special, control, audio, camera, restoration and pip
 | Exploded-View XPLDV LoRA | 2.5 | 0.40 GB | Product exploded-view disassembly (i2v, v5) | [![DigitalByte](https://img.shields.io/badge/DigitalByte-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/DigitalByte/LTX-2.5-Exploded-View-XPLDV/resolve/main/ltx-2.5-xpldv_v5-lora.safetensors) |
 | FXIC LTX2 IC-LoRA | 2 | — | VFX / FX effect control | [![oumoumad](https://img.shields.io/badge/oumoumad-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/oumoumad/fxic-ltx2-iclora) |
 | GameTwirl turntable LoRA | 2.5 | 0.43 GB | i2v turntable — spins a game asset 360° in place, camera fixed (trigger `gametwirl`; step 3000) | [![NanoMathias](https://img.shields.io/badge/NanoMathias-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/NanoMathias/ltx-2.5-gametwirl/resolve/main/lora_weights_step_03000.safetensors) |
+| Hairwind wind-in-hair IC-LoRA (v01) | 2.3 | 0.33 GB | Reference-video VFX: adds wind and storm to hair in existing footage (rank 32, step 3000, bf16, 480 A/B pairs, header-verified); trigger `WINDSTORM`, 960x544, 8n+1 frames, 30 steps, CFG 3.0 — **work in progress** | [![gutpunkt](https://img.shields.io/badge/gutpunkt-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/gutpunkt/Hairwind-LTX2.3-IC-LoRA/resolve/main/hairwind_v01_ltx23_ic_lora.safetensors) |
 | IC-LoRA-UI (linoyts) | 2.3 | — | UI / screen overlay | [![linoyts](https://img.shields.io/badge/linoyts-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/linoyts/ltx2-ic-lora-ui) |
 | Sandstorm IC-LoRA | 2.5 | 0.33 GB | Sandstorm / dust-haze weather effect (v2v) — trigger `ADD SANDSTORM` plus a density line (light dust haze → near whiteout); rank 32, step 2000 | [![Hoffm4nz](https://img.shields.io/badge/Hoffm4nz-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/Hoffm4nz/LTX-2.5-22b-IC-LoRA-Sandstorm/resolve/main/ltx-2.5-22b-ic-lora-sandstorm.safetensors) |
 | Seamless-Equirectangular LoRA | 2.3 | — | Seamless 360 deg equirect | [![TheBurgstall](https://img.shields.io/badge/TheBurgstall-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/TheBurgstall/Seamless-Equirectangular-LTX2.3-LoRA) |
@@ -204,6 +205,8 @@ Combined table of enhancer, special, control, audio, camera, restoration and pip
 
 
 ◦ The **Sandstorm** IC-LoRA is a v2v adapter: feed a clear clip in as the reference, keep the LoRA on the stage that still sees it and pass `--skip-stage-2` so it runs at its native 960×544. Density is set by the prompt, not by the LoRA strength — keep strength at 1.0.
+
+◦ **Hairwind v01** is explicitly experimental: trained on 96 synthetic Blender calm/windy hair pairs, it transfers only subtly to live-action footage, affects hair only (not clothing or foliage) and ties wind direction to head orientation; v02 with world-fixed wind is in development.
 
 #### ❖ Camera
 

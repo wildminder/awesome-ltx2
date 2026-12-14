@@ -48,6 +48,7 @@ A curated list of models, text encoders, and tools for the LTX-2 video generatio
   * [Embedding Connectors & Text Projection](#components-embed)
   * [LTX-2.5 Diffusers Layout (Lightricks)](#components-diffusers)
   * [LTX-2.5 Diffusers Layout (Rin247 MECHA Forge quants)](#components-diffusers-quants)
+  * [LTX-2.3 Diffusers Layout (VideoGym SFT)](#components-diffusers-videogym)
 * [LoRA](#lora)
   * [Enchancer, special](#lora)
   * [Styles](#lora-styles)

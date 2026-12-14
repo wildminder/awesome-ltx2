@@ -138,3 +138,20 @@ Community quantizations of the Diffusers-layout LTX-2.5 stack by **Rin247**, for
 
 ◦ Recommended settings from the source card: **30 steps**, **CFG 3.0**, resolutions under 720x1280 and up to 257 frames, with elaborate English prompts.
 
+<a id="components-diffusers-videogym"></a>
+
+### ▣ LTX-2.3 Diffusers Layout (VideoGym SFT)
+
+[`OpenMOSS-Team/VideoGym-LTX-2.3`](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3) is the official **Epoch 10** checkpoint of *Can Video Generation Models Really Learn to Reason?* — a **full-parameter** SFT of all 48 joint audio-video DiT blocks of LTX-2.3 (bf16, ~38 GB) on 245,884 procedural visual-reasoning videos, with Gemma 3, connectors, VAEs and vocoder frozen. Shipped as a complete Diffusers `LTX2Pipeline` tree; the transformer is the only changed component, so you can download just `transformer/` and pair it with `diffusers/LTX-2.3-Diffusers` if you already have the frozen stack.
+
+| Component | Precision | Size | Download |
+| :--- | :---: | :---: | :---: |
+| `transformer/` (8 shards, Epoch 10 full DiT) | ![bf16][badge-bf16] | 37.98 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/tree/main/transformer) |
+| `text_encoder/` (11 shards, frozen Gemma 3) | ![bf16][badge-bf16] | 48.75 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/tree/main/text_encoder) |
+| `connectors/` (single file or 2 shards — same weights) | ![bf16][badge-bf16] | 6.34 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/tree/main/connectors) |
+| `vae/` (frozen video VAE) | ![bf16][badge-bf16] | 1.45 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/resolve/main/vae/diffusion_pytorch_model.safetensors) |
+| `audio_vae/` (frozen) | ![bf16][badge-bf16] | 106.51 MB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/resolve/main/audio_vae/diffusion_pytorch_model.safetensors) |
+| `vocoder/` (frozen) | ![bf16][badge-bf16] | 258.31 MB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/resolve/main/vocoder/diffusion_pytorch_model.safetensors) |
+
+◦ The full tree is **101.31 GB**, the transformer-only download ~38 GB. Research artifact: the authors report 56.34% in-domain pass@1 but near-zero composition / cross-task transfer — a visual renderer, not a visual reasoner. Inference: 768x512 canvas, 8n+1 frames at 24 fps, 30 Euler steps, CFG 3.0, STG 1.0 at block 28, guidance rescale 0.7, prompt enhancement off. Code: [VideoGym GitHub](https://github.com/VideoGym/VideoGym).
+

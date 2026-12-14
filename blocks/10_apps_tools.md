@@ -61,3 +61,10 @@ The **weights and configs** for the opt-in, post-hoc invisible marking used by [
 
 ◦ The marks are a **robust invisible signal**, not a cryptographic signature: a detected mark means the clip came from an LTX-2 pipeline with marking enabled, while the absence of a mark does **not** prove a clip was not generated.
 
+### Revelio — sparse edit-map image/video editing
+
+**Revelio** (*Fantastic Tokens and Where to Edit Them*, [arXiv:2612.11698](https://arxiv.org/abs/2612.11698)) predicts a sparse **edit map** in one forward pass, then regenerates only those latent tokens and copies the rest from the input — unedited pixels stay exact and the DiT cost follows the size of the edit. Its LTX branch, `revelio.video`, runs on the **LTX-2.5 22B distilled** transformer with the EditAnything v2 LoRA at **8 steps**; clips are fitted to 704x384, 73 frames at 24 fps (the first 3 s) and prompts are prefixed with `edit_anything: `. The released weights are two rank-64 **F32 LoRA** deltas — `predictor.safetensors` (0.81 GB, 384 A/B pairs plus a binary map head) and `executor.safetensors` (1.31 GB, 480 A/B pairs), both header-verified. The predictor runs unmerged and the executor merged by default, with the transformer in fp8 (~30 GB while editing; `bf16_weights=True` adds ~22 GB). The same repo also ships FLUX.2 Klein-9B and FLUX.1 Kontext image pipelines (not LTX). Code is Apache-2.0; the video weights are LTX-2.x derivatives and the LTX-2.5 base is gated.
+
+**Downloads & Resources:**
+- [Project page](https://chih-hao-lin.github.io/revelio-page) | [Code + ComfyUI nodes](https://github.com/chih-hao-lin/revelio) | [LTX video weights (HF)](https://huggingface.co/chih-hao-lin/revelio-ltx2-editanything) | [Demo space](https://huggingface.co/spaces/chih-hao-lin/revelio) | [ComfyUI video workflow](https://raw.githubusercontent.com/chih-hao-lin/revelio/main/workflows/revelio_video_edit.json)
+

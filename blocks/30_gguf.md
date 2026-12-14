@@ -361,3 +361,21 @@ Re-pack mirrors of quants that are already listed from their primary sources, pl
 
 ◦ The transformer is `Q4_0` in **ROCm-FP4**; the text encoder is `Q8_0` in **ROCm-FPX**, the higher-precision sibling format (the encoder copy is listed in block 40). The repo also keeps the `build/` scripts that produced both files and `te_delta_stats.json`, the encoder-delta report.
 
+#### RhoCassiopeiae — SoL-Refiner LTX-2.3 One-Step GGUF
+
+Community GGUF quants of NVIDIA's [SoL-Refiner LTX-2.3 One-Step](https://huggingface.co/Efficient-Large-Model/SoL-Refiner-LTX-2.3-One-Step) — the one-step 2x latent-upscaling refiner already described under [models](#models) - by **RhoCassiopeiae**, packaged for the [Chromastering](https://www.chromastering.app) video app. The canonical repo id is `SoL-Refiner-LTX-2.3-OneStep-Chromastering`; the older `SoL-Refiner-LTX-2.3-GGUF` links in the card redirect here. Two families: **full** (original audio-video tensor structure) and **video-only** (audio and cross-modal tensors removed — requires an inference engine that does not expect them). Sizes from the live tree, decimal GB.
+
+| File | Quant | Size | Download |
+| :--- | :---: | :---: | :---: |
+| `ltx23_sol_q4_K.gguf` (full) | ![Q4_K][badge-Q4_K] | 12.76 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_q4_K.gguf) |
+| `ltx23_sol_q6_k.gguf` (full) | ![Q6_K][badge-Q6_K] | 17.55 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_q6_k.gguf) |
+| `ltx23_sol_q8_0.gguf` (full) | ![Q8_0][badge-Q8_0] | 22.04 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_q8_0.gguf) |
+| `ltx23_sol_video_q4_k.gguf` (video only) | ![Q4_K][badge-Q4_K] | 9.16 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_video_q4_k.gguf) |
+| `ltx23_sol_video_q6_k.gguf` (video only) | ![Q6_K][badge-Q6_K] | 12.49 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_video_q6_k.gguf) |
+| `ltx23_sol_video_q8_0.gguf` (video only) | ![Q8_0][badge-Q8_0] | 15.61 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_video_q8_0.gguf) |
+| `ltx23_sol_context.f32` (shared context) | — | 25.17 MB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_context.f32) |
+| `ltx23_sol_upsampler.safetensors` (shared x2 upsampler) | ![bf16][badge-bf16] | 1.00 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_upsampler.safetensors) |
+| `ltx23_sol_vae.safetensors` (shared video VAE) | ![bf16][badge-bf16] | 1.45 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_vae.safetensors) |
+
+◦ The whole repo is **92.08 GB**; the shared context / upsampler / VAE are not alternative quants. Community modifications under the LTX-2 Community License, not NVIDIA or Lightricks releases; the repo ships licenses and `NOTICE.md` but no quantization implementation or workflow.
+

@@ -17,6 +17,8 @@
 [gh-elix3r]: https://img.shields.io/badge/elix3r-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-JoaoZaokk]: https://img.shields.io/badge/JoaoZaokk-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-szwagros]: https://img.shields.io/badge/szwagros-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-OpenMOSS-Team]: https://img.shields.io/badge/OpenMOSS--Team-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-RhoCassiopeiae]: https://img.shields.io/badge/RhoCassiopeiae-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-Stuubs]: https://img.shields.io/badge/Stuubs-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-ApolloRaines]: https://img.shields.io/badge/ApolloRaines-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-colinb83]: https://img.shields.io/badge/colinb83-lightgrey?style=flat-square&logo=huggingface&logoColor=white
@@ -85,6 +87,7 @@
 [badge-Q4_0]: https://img.shields.io/badge/Q4__0-dfb317?style=flat-square
 [badge-Q4_1]: https://img.shields.io/badge/Q4__1-dfb317?style=flat-square
 [badge-Q4_K_M]: https://img.shields.io/badge/Q4__K__M-dfb317?style=flat-square
+[badge-Q4_K]: https://img.shields.io/badge/Q4__K-dfb317?style=flat-square
 [badge-Q4_K_S]: https://img.shields.io/badge/Q4__K__S-dfb317?style=flat-square
 [badge-Q4_KS]: https://img.shields.io/badge/Q4__K__S-dfb317?style=flat-square
 [badge-Q5_0]: https://img.shields.io/badge/Q5__0-97c00f?style=flat-square

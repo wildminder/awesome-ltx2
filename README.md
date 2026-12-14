@@ -48,6 +48,7 @@ A curated list of models, text encoders, and tools for the LTX-2 video generatio
   * [Embedding Connectors & Text Projection](#components-embed)
   * [LTX-2.5 Diffusers Layout (Lightricks)](#components-diffusers)
   * [LTX-2.5 Diffusers Layout (Rin247 MECHA Forge quants)](#components-diffusers-quants)
+  * [LTX-2.3 Diffusers Layout (VideoGym SFT)](#components-diffusers-videogym)
 * [LoRA](#lora)
   * [Enchancer, special](#lora)
   * [Styles](#lora-styles)
@@ -145,6 +146,13 @@ The **weights and configs** for the opt-in, post-hoc invisible marking used by [
 **Enable it** with `--marker-root-path path/to/marking` on the generation, editing and text-to-audio CLIs; omit the flag to leave pixels and PCM unchanged. Video generation and the HDR paths mark video while the text-to-audio path marks only audio, and detection returns `MarkDetectResult(detected, bit_accuracy, p_value, payload)` - video marks are judged on every 8th decoded frame at `log10(p_value) < -6`, audio over the full stereo track.
 
 ◦ The marks are a **robust invisible signal**, not a cryptographic signature: a detected mark means the clip came from an LTX-2 pipeline with marking enabled, while the absence of a mark does **not** prove a clip was not generated.
+
+### Revelio — sparse edit-map image/video editing
+
+**Revelio** (*Fantastic Tokens and Where to Edit Them*, [arXiv:2612.11698](https://arxiv.org/abs/2612.11698)) predicts a sparse **edit map** in one forward pass, then regenerates only those latent tokens and copies the rest from the input — unedited pixels stay exact and the DiT cost follows the size of the edit. Its LTX branch, `revelio.video`, runs on the **LTX-2.5 22B distilled** transformer with the EditAnything v2 LoRA at **8 steps**; clips are fitted to 704x384, 73 frames at 24 fps (the first 3 s) and prompts are prefixed with `edit_anything: `. The released weights are two rank-64 **F32 LoRA** deltas — `predictor.safetensors` (0.81 GB, 384 A/B pairs plus a binary map head) and `executor.safetensors` (1.31 GB, 480 A/B pairs), both header-verified. The predictor runs unmerged and the executor merged by default, with the transformer in fp8 (~30 GB while editing; `bf16_weights=True` adds ~22 GB). The same repo also ships FLUX.2 Klein-9B and FLUX.1 Kontext image pipelines (not LTX). Code is Apache-2.0; the video weights are LTX-2.x derivatives and the LTX-2.5 base is gated.
+
+**Downloads & Resources:**
+- [Project page](https://chih-hao-lin.github.io/revelio-page) | [Code + ComfyUI nodes](https://github.com/chih-hao-lin/revelio) | [LTX video weights (HF)](https://huggingface.co/chih-hao-lin/revelio-ltx2-editanything) | [Demo space](https://huggingface.co/spaces/chih-hao-lin/revelio) | [ComfyUI video workflow](https://raw.githubusercontent.com/chih-hao-lin/revelio/main/workflows/revelio_video_edit.json)
 
 <a id="models"></a>
 
@@ -1550,6 +1558,24 @@ Re-pack mirrors of quants that are already listed from their primary sources, pl
 
 ◦ The transformer is `Q4_0` in **ROCm-FP4**; the text encoder is `Q8_0` in **ROCm-FPX**, the higher-precision sibling format (the encoder copy is listed in block 40). The repo also keeps the `build/` scripts that produced both files and `te_delta_stats.json`, the encoder-delta report.
 
+#### RhoCassiopeiae — SoL-Refiner LTX-2.3 One-Step GGUF
+
+Community GGUF quants of NVIDIA's [SoL-Refiner LTX-2.3 One-Step](https://huggingface.co/Efficient-Large-Model/SoL-Refiner-LTX-2.3-One-Step) — the one-step 2x latent-upscaling refiner already described under [models](#models) - by **RhoCassiopeiae**, packaged for the [Chromastering](https://www.chromastering.app) video app. The canonical repo id is `SoL-Refiner-LTX-2.3-OneStep-Chromastering`; the older `SoL-Refiner-LTX-2.3-GGUF` links in the card redirect here. Two families: **full** (original audio-video tensor structure) and **video-only** (audio and cross-modal tensors removed — requires an inference engine that does not expect them). Sizes from the live tree, decimal GB.
+
+| File | Quant | Size | Download |
+| :--- | :---: | :---: | :---: |
+| `ltx23_sol_q4_K.gguf` (full) | ![Q4_K][badge-Q4_K] | 12.76 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_q4_K.gguf) |
+| `ltx23_sol_q6_k.gguf` (full) | ![Q6_K][badge-Q6_K] | 17.55 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_q6_k.gguf) |
+| `ltx23_sol_q8_0.gguf` (full) | ![Q8_0][badge-Q8_0] | 22.04 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_q8_0.gguf) |
+| `ltx23_sol_video_q4_k.gguf` (video only) | ![Q4_K][badge-Q4_K] | 9.16 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_video_q4_k.gguf) |
+| `ltx23_sol_video_q6_k.gguf` (video only) | ![Q6_K][badge-Q6_K] | 12.49 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_video_q6_k.gguf) |
+| `ltx23_sol_video_q8_0.gguf` (video only) | ![Q8_0][badge-Q8_0] | 15.61 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_video_q8_0.gguf) |
+| `ltx23_sol_context.f32` (shared context) | — | 25.17 MB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_context.f32) |
+| `ltx23_sol_upsampler.safetensors` (shared x2 upsampler) | ![bf16][badge-bf16] | 1.00 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_upsampler.safetensors) |
+| `ltx23_sol_vae.safetensors` (shared video VAE) | ![bf16][badge-bf16] | 1.45 GB | [![][gh-RhoCassiopeiae]](https://huggingface.co/RhoCassiopeiae/SoL-Refiner-LTX-2.3-OneStep-Chromastering/resolve/main/ltx23_sol_vae.safetensors) |
+
+◦ The whole repo is **92.08 GB**; the shared context / upsampler / VAE are not alternative quants. Community modifications under the LTX-2 Community License, not NVIDIA or Lightricks releases; the repo ships licenses and `NOTICE.md` but no quantization implementation or workflow.
+
 <p id="mlx" align="center">◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇</p>
 
 ## ▓ MLX (Apple Silicon)
@@ -2233,6 +2259,23 @@ Community quantizations of the Diffusers-layout LTX-2.5 stack by **Rin247**, for
 
 ◦ Recommended settings from the source card: **30 steps**, **CFG 3.0**, resolutions under 720x1280 and up to 257 frames, with elaborate English prompts.
 
+<a id="components-diffusers-videogym"></a>
+
+### ▣ LTX-2.3 Diffusers Layout (VideoGym SFT)
+
+[`OpenMOSS-Team/VideoGym-LTX-2.3`](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3) is the official **Epoch 10** checkpoint of *Can Video Generation Models Really Learn to Reason?* — a **full-parameter** SFT of all 48 joint audio-video DiT blocks of LTX-2.3 (bf16, ~38 GB) on 245,884 procedural visual-reasoning videos, with Gemma 3, connectors, VAEs and vocoder frozen. Shipped as a complete Diffusers `LTX2Pipeline` tree; the transformer is the only changed component, so you can download just `transformer/` and pair it with `diffusers/LTX-2.3-Diffusers` if you already have the frozen stack.
+
+| Component | Precision | Size | Download |
+| :--- | :---: | :---: | :---: |
+| `transformer/` (8 shards, Epoch 10 full DiT) | ![bf16][badge-bf16] | 37.98 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/tree/main/transformer) |
+| `text_encoder/` (11 shards, frozen Gemma 3) | ![bf16][badge-bf16] | 48.75 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/tree/main/text_encoder) |
+| `connectors/` (single file or 2 shards — same weights) | ![bf16][badge-bf16] | 6.34 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/tree/main/connectors) |
+| `vae/` (frozen video VAE) | ![bf16][badge-bf16] | 1.45 GB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/resolve/main/vae/diffusion_pytorch_model.safetensors) |
+| `audio_vae/` (frozen) | ![bf16][badge-bf16] | 106.51 MB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/resolve/main/audio_vae/diffusion_pytorch_model.safetensors) |
+| `vocoder/` (frozen) | ![bf16][badge-bf16] | 258.31 MB | [![][gh-OpenMOSS-Team]](https://huggingface.co/OpenMOSS-Team/VideoGym-LTX-2.3/resolve/main/vocoder/diffusion_pytorch_model.safetensors) |
+
+◦ The full tree is **101.31 GB**, the transformer-only download ~38 GB. Research artifact: the authors report 56.34% in-domain pass@1 but near-zero composition / cross-task transfer — a visual renderer, not a visual reasoner. Inference: 768x512 canvas, 8n+1 frames at 24 fps, 30 Euler steps, CFG 3.0, STG 1.0 at block 28, guidance rescale 0.7, prompt enhancement off. Code: [VideoGym GitHub](https://github.com/VideoGym/VideoGym).
+
 <p id="lora" align="center">◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆</p>
 
 ## ▓ LoRA
@@ -2430,6 +2473,7 @@ Combined table of enhancer, special, control, audio, camera, restoration and pip
 | Exploded-View XPLDV LoRA | 2.5 | 0.40 GB | Product exploded-view disassembly (i2v, v5) | [![DigitalByte](https://img.shields.io/badge/DigitalByte-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/DigitalByte/LTX-2.5-Exploded-View-XPLDV/resolve/main/ltx-2.5-xpldv_v5-lora.safetensors) |
 | FXIC LTX2 IC-LoRA | 2 | — | VFX / FX effect control | [![oumoumad](https://img.shields.io/badge/oumoumad-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/oumoumad/fxic-ltx2-iclora) |
 | GameTwirl turntable LoRA | 2.5 | 0.43 GB | i2v turntable — spins a game asset 360° in place, camera fixed (trigger `gametwirl`; step 3000) | [![NanoMathias](https://img.shields.io/badge/NanoMathias-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/NanoMathias/ltx-2.5-gametwirl/resolve/main/lora_weights_step_03000.safetensors) |
+| Hairwind wind-in-hair IC-LoRA (v01) | 2.3 | 0.33 GB | Reference-video VFX: adds wind and storm to hair in existing footage (rank 32, step 3000, bf16, 480 A/B pairs, header-verified); trigger `WINDSTORM`, 960x544, 8n+1 frames, 30 steps, CFG 3.0 — **work in progress** | [![gutpunkt](https://img.shields.io/badge/gutpunkt-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/gutpunkt/Hairwind-LTX2.3-IC-LoRA/resolve/main/hairwind_v01_ltx23_ic_lora.safetensors) |
 | IC-LoRA-UI (linoyts) | 2.3 | — | UI / screen overlay | [![linoyts](https://img.shields.io/badge/linoyts-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/linoyts/ltx2-ic-lora-ui) |
 | Sandstorm IC-LoRA | 2.5 | 0.33 GB | Sandstorm / dust-haze weather effect (v2v) — trigger `ADD SANDSTORM` plus a density line (light dust haze → near whiteout); rank 32, step 2000 | [![Hoffm4nz](https://img.shields.io/badge/Hoffm4nz-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/Hoffm4nz/LTX-2.5-22b-IC-LoRA-Sandstorm/resolve/main/ltx-2.5-22b-ic-lora-sandstorm.safetensors) |
 | Seamless-Equirectangular LoRA | 2.3 | — | Seamless 360 deg equirect | [![TheBurgstall](https://img.shields.io/badge/TheBurgstall-lightgrey?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/TheBurgstall/Seamless-Equirectangular-LTX2.3-LoRA) |
@@ -2439,6 +2483,8 @@ Combined table of enhancer, special, control, audio, camera, restoration and pip
 
 
 ◦ The **Sandstorm** IC-LoRA is a v2v adapter: feed a clear clip in as the reference, keep the LoRA on the stage that still sees it and pass `--skip-stage-2` so it runs at its native 960×544. Density is set by the prompt, not by the LoRA strength — keep strength at 1.0.
+
+◦ **Hairwind v01** is explicitly experimental: trained on 96 synthetic Blender calm/windy hair pairs, it transfers only subtly to live-action footage, affects hair only (not clothing or foliage) and ties wind direction to head orientation; v02 with world-fixed wind is in development.
 
 #### ❖ Camera
 
@@ -3086,6 +3132,8 @@ Example workflows bundled with the ChrisColeTech Uncensored Turbo merges — [LT
 [gh-elix3r]: https://img.shields.io/badge/elix3r-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-JoaoZaokk]: https://img.shields.io/badge/JoaoZaokk-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-szwagros]: https://img.shields.io/badge/szwagros-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-OpenMOSS-Team]: https://img.shields.io/badge/OpenMOSS--Team-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-RhoCassiopeiae]: https://img.shields.io/badge/RhoCassiopeiae-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-Stuubs]: https://img.shields.io/badge/Stuubs-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-ApolloRaines]: https://img.shields.io/badge/ApolloRaines-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-colinb83]: https://img.shields.io/badge/colinb83-lightgrey?style=flat-square&logo=huggingface&logoColor=white
@@ -3154,6 +3202,7 @@ Example workflows bundled with the ChrisColeTech Uncensored Turbo merges — [LT
 [badge-Q4_0]: https://img.shields.io/badge/Q4__0-dfb317?style=flat-square
 [badge-Q4_1]: https://img.shields.io/badge/Q4__1-dfb317?style=flat-square
 [badge-Q4_K_M]: https://img.shields.io/badge/Q4__K__M-dfb317?style=flat-square
+[badge-Q4_K]: https://img.shields.io/badge/Q4__K-dfb317?style=flat-square
 [badge-Q4_K_S]: https://img.shields.io/badge/Q4__K__S-dfb317?style=flat-square
 [badge-Q4_KS]: https://img.shields.io/badge/Q4__K__S-dfb317?style=flat-square
 [badge-Q5_0]: https://img.shields.io/badge/Q5__0-97c00f?style=flat-square
