@@ -76,6 +76,7 @@
 [gh-cicalooo]: https://img.shields.io/badge/cicalooo-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-milo01]: https://img.shields.io/badge/milo01-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-lvladikov]: https://img.shields.io/badge/lvladikov-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-OrientLuna]: https://img.shields.io/badge/OrientLuna-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 
 [badge-BF16]: https://img.shields.io/badge/BF16-0077cc?style=flat-square
 [badge-F16]: https://img.shields.io/badge/F16-0077cc?style=flat-square
@@ -121,6 +122,7 @@
 [badge-int8mixedrowwise]: https://img.shields.io/badge/int8mixed_rowwise-17a2b8?style=flat-square
 [badge-mxfp8_block32]: https://img.shields.io/badge/mxfp8__block32-20c997?style=flat-square
 [badge-mxfp8mixed]: https://img.shields.io/badge/mxfp8mixed-20c997?style=flat-square
+[badge-w6w4svdq]: https://img.shields.io/badge/mixed--w6w4--svdq32-17a2b8?style=flat-square
 [badge-nvfp4]: https://img.shields.io/badge/nvfp4-6f42c1?style=flat-square
 [gh-BingoG]: https://img.shields.io/badge/BingoG-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-CoachBate]: https://img.shields.io/badge/CoachBate-lightgrey?style=flat-square&logo=huggingface&logoColor=white

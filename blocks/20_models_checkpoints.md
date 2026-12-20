@@ -38,6 +38,7 @@ LTX-2 models are available in various formats including full weights, transforme
 | **2.5** | `distilled` | ![int8convrot](https://img.shields.io/badge/int8_ConvRot-17a2b8?style=flat-square) | 25.11 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-INT8-ConvRot.safetensors) |
 | **2.5** | `distilled` | ![fp8][badge-fp8] | 19.06 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-FP8.safetensors) |
 | **2.5** | `distilled` | ![int8](https://img.shields.io/badge/int8-17a2b8?style=flat-square) | 25.11 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-INT8.safetensors) |
+| **2.5** | `distilled` | ![mixed-w6w4-svdq32][badge-w6w4svdq] | 14.73 GB | [![][gh-OrientLuna]](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B/resolve/main/ltx-2.5-22b-distilled-mixed-w6w4-svdq32.safetensors) |
 | | | | | |
 | **2.3** | `dev` | ![bf16][badge-bf16] | 46.1 GB | [![][gh-Lightricks]](https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-22b-dev.safetensors) |
 | **2.3** | `dev` | ![fp8][badge-fp8] | 29.1 GB | [![][gh-Lightricks]](https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/main/ltx-2.3-22b-dev-fp8.safetensors) |
@@ -68,6 +69,8 @@ LTX-2 models are available in various formats including full weights, transforme
 | **2** | `ltx-2-19b dev` | ![int8](https://img.shields.io/badge/int8-17a2b8?style=flat-square) | 19.09 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2-FP8/resolve/main/LTX-2-INT8.safetensors) |
 
 ◦ **unsloth quant rows** — pre-quantized DiTs built from the diffusers-format releases (torchao layout; loaded strictly by diffusers / Unsloth Studio — *not* ComfyUI single-file `diffusion_models/` weights). Each file is bit-identical to quantizing the dense bf16 weights on the fly, so it skips the dense load + quantize step. Repos: [LTX-2-FP8](https://huggingface.co/unsloth/LTX-2-FP8) (dev + pre-cast fp8 text encoder) · [LTX-2.3-FP8](https://huggingface.co/unsloth/LTX-2.3-FP8) (distilled + bf16 originals) · [LTX-2.5-FP8](https://huggingface.co/unsloth/LTX-2.5-FP8) (distilled; **INT8-ConvRot recommended**).
+
+◦ **OrientLuna MiniMini-LTX2.5-22B (Mixed-W6W4 + SVDQuant r=32)** — LTX-2.5 22B distilled compressed to **14.73 GB** (`AVTransformer3DModel`, 48 blocks, `model_version 2.5.0`): **1,440 quantized layers** (`w6a8_int8` × 684 + `asym_w4a8_int8` × 756, group size 16, `convrot_groupsize` 256) with **336 rank-32 BF16 SVDQuant adapters** (`lora_A`/`lora_B`, α = 32) and 2,486 F32 scales. The `lora_A`/`lora_B` pairs are SVDQ correction factors inside the quantized weights, not a standalone LoRA. Requires the **OrbitX2V** runtime (`orbit-x2v >= 0.5.5` / [ComfyUI-OrbitX2V](https://github.com/OrientLuna/ComfyUI-OrbitX2V) `>= 0.5.5`) — stock ComfyUI `Load Diffusion Model` cannot load it. Verified on a 16 GB RTX 5060 Ti up to 1024p with the x2 spatial upscaler + tiled VAE decode; the repo also mirrors the official Gemma-4-12B INT8-ConvRot encoder (15.37 GB) and ships a [2-stage ComfyUI workflow](#wf-orientluna).
 
 Quantized to fp8_e5m2 to support older Triton with older Pytorch on 30 series GPUs. For WangGP in Pinokio
 

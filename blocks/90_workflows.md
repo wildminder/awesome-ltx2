@@ -349,6 +349,14 @@ Example workflows bundled with the ChrisColeTech Uncensored Turbo merges — [LT
 * [Add Audio to Any Video](https://huggingface.co/BennyDaBall/Hy-Nomas-x-LTX-2.5-Audio-Workflows/resolve/main/workflows/hynomas_x_ltx25_add_audio_to_video.json) - core ComfyUI nodes only; loads a Hy-Nomas world, a saved Drive or any clip, writes a sound prompt
 * [Text to World with Audio](https://huggingface.co/BennyDaBall/Hy-Nomas-x-LTX-2.5-Audio-Workflows/resolve/main/workflows/hynomas_x_ltx25_text_to_world_with_audio.json) - writes a 2-segment Hy-Nomas world and scores it with LTX-2.5 in one run; needs the `Comfyui-HY-Nomas-T8` node pack
 
+<a id="wf-orientluna"></a>
+
+### ❖ OrientLuna
+
+**[MiniMini-LTX2.5-22B](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B)** — ComfyUI 2-stage workflow for the [Mixed-W6W4 + SVDQuant r=32 distilled LTX-2.5 DiT](#checkpoints). Runs on 16 GB cards (tested on an RTX 5060 Ti 16 GB): `768×448×49f` base latent, 8-step distilled Stage-2a, x2 spatial latent upscale to `1536×896` / 1024p, 3-step Stage-2b refine, tiled video VAE decode and audio VAE decode. Loads the DiT through `OrbitX2VLoadDiT` from [ComfyUI-OrbitX2V](https://github.com/OrientLuna/ComfyUI-OrbitX2V) (≥ 0.5.5) — not stock ComfyUI `Load Diffusion Model`. Companions: `gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors` (mirrored in the repo), `ltx-2.5-video-vae-bf16`, `ltx-2.5-audio-vae-bf16`, `ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0`.
+
+* [ComfyUI 16 GB 2-stage workflow](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B/resolve/main/workflow_comfyui_16g_2stage.json) - `768×448` base → x2 1024p, 8-step Stage-2a + 3-step Stage-2b refine, `VAEDecodeTiled`
+
 <a id="wf-comfyui"></a>
 
 ### ❖ ComfyUI

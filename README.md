@@ -71,6 +71,7 @@ A curated list of models, text encoders, and tools for the LTX-2 video generatio
   * [embriotapir](#wf-embriotapir)
   * [lvladikov](#wf-lvladikov)
   * [BennyDaBall](#wf-bennydaball)
+  * [OrientLuna](#wf-orientluna)
   * [ComfyUI](#wf-comfyui)
 
 </details>
@@ -194,6 +195,7 @@ LTX-2 models are available in various formats including full weights, transforme
 | **2.5** | `distilled` | ![int8convrot](https://img.shields.io/badge/int8_ConvRot-17a2b8?style=flat-square) | 25.11 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-INT8-ConvRot.safetensors) |
 | **2.5** | `distilled` | ![fp8][badge-fp8] | 19.06 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-FP8.safetensors) |
 | **2.5** | `distilled` | ![int8](https://img.shields.io/badge/int8-17a2b8?style=flat-square) | 25.11 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-INT8.safetensors) |
+| **2.5** | `distilled` | ![mixed-w6w4-svdq32][badge-w6w4svdq] | 14.73 GB | [![][gh-OrientLuna]](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B/resolve/main/ltx-2.5-22b-distilled-mixed-w6w4-svdq32.safetensors) |
 | | | | | |
 | **2.3** | `dev` | ![bf16][badge-bf16] | 46.1 GB | [![][gh-Lightricks]](https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-22b-dev.safetensors) |
 | **2.3** | `dev` | ![fp8][badge-fp8] | 29.1 GB | [![][gh-Lightricks]](https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/main/ltx-2.3-22b-dev-fp8.safetensors) |
@@ -224,6 +226,8 @@ LTX-2 models are available in various formats including full weights, transforme
 | **2** | `ltx-2-19b dev` | ![int8](https://img.shields.io/badge/int8-17a2b8?style=flat-square) | 19.09 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2-FP8/resolve/main/LTX-2-INT8.safetensors) |
 
 ◦ **unsloth quant rows** — pre-quantized DiTs built from the diffusers-format releases (torchao layout; loaded strictly by diffusers / Unsloth Studio — *not* ComfyUI single-file `diffusion_models/` weights). Each file is bit-identical to quantizing the dense bf16 weights on the fly, so it skips the dense load + quantize step. Repos: [LTX-2-FP8](https://huggingface.co/unsloth/LTX-2-FP8) (dev + pre-cast fp8 text encoder) · [LTX-2.3-FP8](https://huggingface.co/unsloth/LTX-2.3-FP8) (distilled + bf16 originals) · [LTX-2.5-FP8](https://huggingface.co/unsloth/LTX-2.5-FP8) (distilled; **INT8-ConvRot recommended**).
+
+◦ **OrientLuna MiniMini-LTX2.5-22B (Mixed-W6W4 + SVDQuant r=32)** — LTX-2.5 22B distilled compressed to **14.73 GB** (`AVTransformer3DModel`, 48 blocks, `model_version 2.5.0`): **1,440 quantized layers** (`w6a8_int8` × 684 + `asym_w4a8_int8` × 756, group size 16, `convrot_groupsize` 256) with **336 rank-32 BF16 SVDQuant adapters** (`lora_A`/`lora_B`, α = 32) and 2,486 F32 scales. The `lora_A`/`lora_B` pairs are SVDQ correction factors inside the quantized weights, not a standalone LoRA. Requires the **OrbitX2V** runtime (`orbit-x2v >= 0.5.5` / [ComfyUI-OrbitX2V](https://github.com/OrientLuna/ComfyUI-OrbitX2V) `>= 0.5.5`) — stock ComfyUI `Load Diffusion Model` cannot load it. Verified on a 16 GB RTX 5060 Ti up to 1024p with the x2 spatial upscaler + tiled VAE decode; the repo also mirrors the official Gemma-4-12B INT8-ConvRot encoder (15.37 GB) and ships a [2-stage ComfyUI workflow](#wf-orientluna).
 
 Quantized to fp8_e5m2 to support older Triton with older Pytorch on 30 series GPUs. For WangGP in Pinokio
 
@@ -2067,6 +2071,7 @@ LTX-2.5 replaces the Gemma-3-12B text encoder with a **Gemma-4-12B** encoder. Co
 
 | Model | Precision | Size | Download |
 | :--- | :---: | :---: | :---: |
+| `gemma4-12b-with-proj-ltx-2.5` | ![int8convrot](https://img.shields.io/badge/int8_ConvRot-17a2b8?style=flat-square) | 15.37 GB | [![][gh-Lightricks]](https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors) |
 | `gemma4-12b-heretic-ltx-2.5` | ![bf16][badge-bf16] | 26.26 GB | [![][gh-ibyteohdear]](https://huggingface.co/ibyteohdear/gemma4-12b-heretic-ltx-2.5-bf16/resolve/main/gemma4-12b-heretic-ltx-2.5-bf16.safetensors) |
 | `Gemma-4-12B-it-uncensored-heretic` | ![bf16][badge-bf16] | 26.26 GB | [![][gh-DeepNeuralNerd]](https://huggingface.co/DeepNeuralNerd/Gemma-4-12B-it-uncensored-heretic-DeepNeuralNerd-LTX_2.5_ComfyUI/resolve/main/Gemma-4-12B-it-uncensored-heretic%20-%20DeepNeuralNerd%20-LTX%202.5-ComfyUI-bf16.safetensors) |
 | `Gemma-4-12B-it-uncensored-heretic` | ![int8convrot](https://img.shields.io/badge/int8_ConvRot-17a2b8?style=flat-square) | 13.17 GB | [![][gh-DeepNeuralNerd]](https://huggingface.co/DeepNeuralNerd/Gemma-4-12B-it-uncensored-heretic-DeepNeuralNerd-LTX_2.5_ComfyUI/resolve/main/Gemma-4-12B-it-uncensored-heretic%20-%20DeepNeuralNerd%20-LTX%202.5-ComfyUI-int8convrot.safetensors) |
@@ -2076,6 +2081,8 @@ LTX-2.5 replaces the Gemma-3-12B text encoder with a **Gemma-4-12B** encoder. Co
 | `gemma4-12b-with-proj-ltx-2.5` | ![int8_lean_convrot](https://img.shields.io/badge/int8_ConvRot_lean-17a2b8?style=flat-square) | 15.37 GB | [![][gh-DmitryDB]](https://huggingface.co/DmitryDB/LTX-2.5-ComfyUI-Quants/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-int8_lean_convrot.safetensors) |
 | `gemma4-12b-with-proj-ltx-2.5` | ![nvfp4][badge-nvfp4] | 11.20 GB | [![][gh-DmitryDB]](https://huggingface.co/DmitryDB/LTX-2.5-ComfyUI-Quants/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors) |
 | `gemma4_12b_ltx25_uncensored` | ![int8tensormixed][badge-int8tensormixed] | 13.16 GB | [![][gh-ChrisColeTech]](https://huggingface.co/ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8/resolve/main/split/text_encoders/gemma4_12b_ltx25_uncensored-int8.safetensors) |
+
+◦ **Official Gemma-4-12B encoder** — `gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors` from Lightricks (int8 ConvRot with the LTX-2.5 projection baked in); also mirrored byte-identically in [OrientLuna/MiniMini-LTX2.5-22B](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B) for one-stop download.
 
 ◦ **Gemma-4-12b GGUF** — elix3r low-VRAM quants
 
@@ -2700,6 +2707,8 @@ Unlike cascaded pipelines that treat audio and video separately, ID-LoRA operate
 
 * [ComfyUI-Sapiens2](https://github.com/kijai/ComfyUI-Sapiens2) by kijai - ComfyUI nodes for Sapiens2 computer vision models from Facebook Research. Supports pose estimation, body-part segmentation, surface normal estimation, and pointmap estimation with model variants from 400M to 5B parameters.
 
+* [ComfyUI-OrbitX2V](https://github.com/OrientLuna/ComfyUI-OrbitX2V) by OrientLuna - ComfyUI nodes for the OrbitX2V low-VRAM inference engine (quantized DiT loaders, block streaming, sparse attention, fast VAE decode). Required to load the [MiniMini-LTX2.5-22B](#checkpoints) Mixed-W6W4 + SVDQuant weights and MiniMini-H3 NVFP4 models; engine: [OrbitX2V](https://github.com/OrientLuna/OrbitX2V).
+
 
 <p id="training" align="center">◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆◇◆</p>
 
@@ -3100,6 +3109,14 @@ Example workflows bundled with the ChrisColeTech Uncensored Turbo merges — [LT
 * [Add Audio to Any Video](https://huggingface.co/BennyDaBall/Hy-Nomas-x-LTX-2.5-Audio-Workflows/resolve/main/workflows/hynomas_x_ltx25_add_audio_to_video.json) - core ComfyUI nodes only; loads a Hy-Nomas world, a saved Drive or any clip, writes a sound prompt
 * [Text to World with Audio](https://huggingface.co/BennyDaBall/Hy-Nomas-x-LTX-2.5-Audio-Workflows/resolve/main/workflows/hynomas_x_ltx25_text_to_world_with_audio.json) - writes a 2-segment Hy-Nomas world and scores it with LTX-2.5 in one run; needs the `Comfyui-HY-Nomas-T8` node pack
 
+<a id="wf-orientluna"></a>
+
+### ❖ OrientLuna
+
+**[MiniMini-LTX2.5-22B](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B)** — ComfyUI 2-stage workflow for the [Mixed-W6W4 + SVDQuant r=32 distilled LTX-2.5 DiT](#checkpoints). Runs on 16 GB cards (tested on an RTX 5060 Ti 16 GB): `768×448×49f` base latent, 8-step distilled Stage-2a, x2 spatial latent upscale to `1536×896` / 1024p, 3-step Stage-2b refine, tiled video VAE decode and audio VAE decode. Loads the DiT through `OrbitX2VLoadDiT` from [ComfyUI-OrbitX2V](https://github.com/OrientLuna/ComfyUI-OrbitX2V) (≥ 0.5.5) — not stock ComfyUI `Load Diffusion Model`. Companions: `gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors` (mirrored in the repo), `ltx-2.5-video-vae-bf16`, `ltx-2.5-audio-vae-bf16`, `ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0`.
+
+* [ComfyUI 16 GB 2-stage workflow](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B/resolve/main/workflow_comfyui_16g_2stage.json) - `768×448` base → x2 1024p, 8-step Stage-2a + 3-step Stage-2b refine, `VAEDecodeTiled`
+
 <a id="wf-comfyui"></a>
 
 ### ❖ ComfyUI
@@ -3191,6 +3208,7 @@ Example workflows bundled with the ChrisColeTech Uncensored Turbo merges — [LT
 [gh-cicalooo]: https://img.shields.io/badge/cicalooo-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-milo01]: https://img.shields.io/badge/milo01-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-lvladikov]: https://img.shields.io/badge/lvladikov-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-OrientLuna]: https://img.shields.io/badge/OrientLuna-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 
 [badge-BF16]: https://img.shields.io/badge/BF16-0077cc?style=flat-square
 [badge-F16]: https://img.shields.io/badge/F16-0077cc?style=flat-square
@@ -3236,6 +3254,7 @@ Example workflows bundled with the ChrisColeTech Uncensored Turbo merges — [LT
 [badge-int8mixedrowwise]: https://img.shields.io/badge/int8mixed_rowwise-17a2b8?style=flat-square
 [badge-mxfp8_block32]: https://img.shields.io/badge/mxfp8__block32-20c997?style=flat-square
 [badge-mxfp8mixed]: https://img.shields.io/badge/mxfp8mixed-20c997?style=flat-square
+[badge-w6w4svdq]: https://img.shields.io/badge/mixed--w6w4--svdq32-17a2b8?style=flat-square
 [badge-nvfp4]: https://img.shields.io/badge/nvfp4-6f42c1?style=flat-square
 [gh-BingoG]: https://img.shields.io/badge/BingoG-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-CoachBate]: https://img.shields.io/badge/CoachBate-lightgrey?style=flat-square&logo=huggingface&logoColor=white

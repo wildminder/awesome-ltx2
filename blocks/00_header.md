@@ -71,6 +71,7 @@ A curated list of models, text encoders, and tools for the LTX-2 video generatio
   * [embriotapir](#wf-embriotapir)
   * [lvladikov](#wf-lvladikov)
   * [BennyDaBall](#wf-bennydaball)
+  * [OrientLuna](#wf-orientluna)
   * [ComfyUI](#wf-comfyui)
 
 </details>
